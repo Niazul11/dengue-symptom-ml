@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "models_verified": [
+    "Decision Tree",
+    "Random Forest",
+    "XGBoost",
+    "LightGBM",
+    "ANN"
+  ],
+  "holdout_n": 198,
+  "source_features": 22,
+  "saved_model_predictions_reproduced": true,
+  "four_metrics_recalculated_independently": true,
+  "train_holdout_profile_overlap": 0,
+  "training_cv_profile_overlap": 0,
+  "restored_missing_temperatures": 14,
+  "imputers_match_training_only_medians": true,
+  "ann_scaler_matches_training_only_values": true,
+  "input_csv_unchanged": true,
+  "scope": "Prediction reproduction and metric verification; not a second full hyperparameter-search run or clinical validation."
+}

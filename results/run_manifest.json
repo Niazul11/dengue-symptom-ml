@@ -1,0 +1,26 @@
+{
+  "completed_utc": "2026-10-12T17:14:29.241361+00:00",
+  "duration_seconds": 39.672,
+  "python": "3.12.14",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "scipy": "1.16.2",
+    "sklearn": "1.7.2",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "joblib": "1.5.2"
+  },
+  "train_n": 820,
+  "train_positive_n": 512,
+  "holdout_n": 198,
+  "holdout_positive_n": 118,
+  "temperature_missing_train": 13,
+  "temperature_missing_holdout": 1,
+  "input_sha256": "f9c180cfb4c268861edede9a974c0266c58b2634909e6742f7aa321a7a862659",
+  "input_unchanged": true,
+  "selected_by_training_only_cv": "ann",
+  "warning_count": 0,
+  "ann_convergence_warnings": 0,
+  "validation_status": "Internal development; reused holdout. No independent external or prospective clinical validation."
+}

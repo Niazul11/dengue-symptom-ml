@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Symptom-Based Machine Learning for Early Dengue Detection"
+type: software
+license: MIT
+authors:
+  - family-names: Hasan
+    given-names: Abir
+    orcid: "https://orcid.org/0009-0006-0182-402X"
+    affiliation: "Daffodil International University"
+  - family-names: Naim
+    given-names: "Md. Niazul Islam"
+    orcid: "https://orcid.org/0009-0007-5771-2964"
+    affiliation: "Daffodil International University"
+references:
+  - type: dataset
+    title: "Early detection of dengue infection using machine learning: A survey dataset from Bangladesh"
+    authors:
+      - family-names: Naim
+        given-names: "Md. Niazul Islam"
+      - family-names: Hasan
+        given-names: Abir
+    publisher:
+      name: "Mendeley Data"
+    version: "1"
+    year: 2026
+    doi: "10.17632/t2h5528tc4.1"
+    license: CC-BY-4.0

@@ -1,0 +1,16 @@
+{
+ "feature_set": "context_only",
+ "n_features": 7,
+ "features": [
+  "age",
+  "gender",
+  "district",
+  "area_type",
+  "ever_dengue",
+  "household_dengue_exposure_14d",
+  "stagnant_water"
+ ],
+ "repeats": 3,
+ "outer_folds": 15,
+ "seconds": 1014.7
+}

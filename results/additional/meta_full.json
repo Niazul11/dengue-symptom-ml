@@ -1,0 +1,31 @@
+{
+ "feature_set": "full",
+ "n_features": 22,
+ "features": [
+  "age",
+  "gender",
+  "district",
+  "area_type",
+  "ever_dengue",
+  "household_dengue_exposure_14d",
+  "stagnant_water",
+  "fever_days",
+  "max_temperature_f",
+  "headache_severity",
+  "retro_orbital_pain",
+  "muscle_pain",
+  "joint_pain",
+  "vomiting_per_day",
+  "early_nausea",
+  "early_rash",
+  "early_bleeding",
+  "early_abdominal_pain",
+  "early_fatigue",
+  "early_appetite_loss",
+  "early_chills",
+  "early_diarrhea"
+ ],
+ "repeats": 3,
+ "outer_folds": 15,
+ "seconds": 269.5
+}

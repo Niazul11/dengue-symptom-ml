@@ -1,0 +1,65 @@
+{
+  "selected_by_training_cv_f1": "ann",
+  "models": {
+    "decision_tree": {
+      "parameters": {
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 3
+      },
+      "mean_selection_cv_f1": 0.9676458087490521,
+      "fit_seconds": 1.141,
+      "encoded_feature_count": 56,
+      "ann_iterations": null,
+      "fitted_training_temperature_median": 103.0
+    },
+    "random_forest": {
+      "parameters": {
+        "model__max_depth": 6,
+        "model__max_features": "sqrt",
+        "model__min_samples_leaf": 2
+      },
+      "mean_selection_cv_f1": 0.9737989986618644,
+      "fit_seconds": 20.312,
+      "encoded_feature_count": 56,
+      "ann_iterations": null,
+      "fitted_training_temperature_median": 103.0
+    },
+    "xgboost": {
+      "parameters": {
+        "model__learning_rate": 0.1,
+        "model__max_depth": 4,
+        "model__n_estimators": 150
+      },
+      "mean_selection_cv_f1": 0.9748532232006228,
+      "fit_seconds": 4.281,
+      "encoded_feature_count": 56,
+      "ann_iterations": null,
+      "fitted_training_temperature_median": 103.0
+    },
+    "lightgbm": {
+      "parameters": {
+        "model__learning_rate": 0.1,
+        "model__n_estimators": 300,
+        "model__num_leaves": 15
+      },
+      "mean_selection_cv_f1": 0.9768263890071059,
+      "fit_seconds": 2.61,
+      "encoded_feature_count": 56,
+      "ann_iterations": null,
+      "fitted_training_temperature_median": 103.0
+    },
+    "ann": {
+      "parameters": {
+        "model__alpha": 1.0,
+        "model__hidden_layer_sizes": [
+          32
+        ]
+      },
+      "mean_selection_cv_f1": 0.9796405892753031,
+      "fit_seconds": 10.172,
+      "encoded_feature_count": 56,
+      "ann_iterations": 718,
+      "fitted_training_temperature_median": 103.0
+    }
+  }
+}
