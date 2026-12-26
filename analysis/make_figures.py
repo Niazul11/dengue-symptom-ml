@@ -110,7 +110,7 @@ def fig2():
             ("ANN fixed", "before held-out test"), ("Held-out test", "198 responses, once")]),
         (0.0, "Robustness", "1,018 responses", [
             ("Nested CV", "5 folds × 3 repeats"), ("Predictor subsets", "S1, S2, S3 (control)"),
-            ("SHAP", "for the ANN"), ("Decision curves", "net benefit")]),
+            ("SHAP", "ANN, 198 held-out"), ("Decision curves", "net benefit")]),
     ]
     lw, bw, gap, bh = 1.05, 1.24, 0.11, 0.62
     for y, name, sub, steps in rows:
@@ -215,7 +215,7 @@ def fig6():
 NAMES = {"max_temperature_f": "Maximum temperature", "early_appetite_loss": "Appetite loss, days 1-3",
          "headache_severity": "Headache severity", "early_fatigue": "Fatigue, days 1-3", "muscle_pain": "Muscle pain",
          "retro_orbital_pain": "Retro-orbital pain", "vomiting_per_day": "Vomiting per day", "gender": "Gender",
-         "early_nausea": "Nausea, days 1-3", "household_dengue_exposure_14d": "Household case, 14 days",
+         "early_nausea": "Nausea, days 1-3", "household_dengue_exposure_14d": "Household or nearby case",
          "early_abdominal_pain": "Abdominal pain, days 1-3", "area_type": "Area type", "district": "District",
          "stagnant_water": "Stagnant water", "fever_days": "Fever duration", "joint_pain": "Joint pain",
          "early_chills": "Chills, days 1-3", "age": "Age", "early_rash": "Rash, days 1-3",

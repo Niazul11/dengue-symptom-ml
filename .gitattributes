@@ -1,0 +1,5 @@
+# keep data and results byte-identical on every system (run.py checks SHA-256)
+*.csv -text
+*.json -text
+*.png binary
+*.pdf binary

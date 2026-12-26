@@ -1,0 +1,11 @@
+model_a,model_b,only_a_right,only_b_right,p
+ann,lightgbm,0,0,1.0
+ann,xgboost,0,0,1.0
+ann,random_forest,3,0,0.25
+ann,decision_tree,6,0,0.03125
+lightgbm,xgboost,0,0,1.0
+lightgbm,random_forest,3,0,0.25
+lightgbm,decision_tree,6,0,0.03125
+xgboost,random_forest,3,0,0.25
+xgboost,decision_tree,6,0,0.03125
+random_forest,decision_tree,3,0,0.25

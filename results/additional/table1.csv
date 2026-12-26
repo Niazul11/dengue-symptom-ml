@@ -4,7 +4,7 @@ Male,482 (76.5),285 (73.5),0.306
 Urban residence,526 (83.5),311 (80.2),0.205
 Dhaka district,453 (71.9),271 (69.8),0.527
 Previous dengue,45 (7.1),19 (4.9),0.193
-"Household case, past 14 days",174 (27.6),73 (18.8),0.002
+"Household or nearby case, past 14 days",174 (27.6),73 (18.8),0.002
 Stagnant water near home,471 (74.8),276 (71.1),0.231
 "Fever duration, days",7 (5-8),6 (5-8),<0.001
 "Maximum temperature, F",104 (103-104),102 (101-102),<0.001

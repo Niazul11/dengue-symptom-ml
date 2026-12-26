@@ -1,10 +1,10 @@
-# Symptom-Based Machine Learning for Early Dengue Detection
+# Symptom-based early detection of dengue infection using machine learning in Bangladesh
 
-Code, results and figures for the manuscript **"Symptom-Based Machine Learning for Early Dengue Detection: An Open Hospital Survey Dataset from Bangladesh and a Bias-Aware Evaluation"** (under review).
+Code, results and figures for the manuscript **"Symptom-based early detection of dengue infection using machine learning in Bangladesh"** (submitted).
 
-Five classifiers (Decision Tree, Random Forest, XGBoost, LightGBM and an artificial neural network) are trained on interview answers from 1,018 patients tested for dengue. The evaluation is leakage-aware, with grouped splits and nested cross-validation. Sensitivity analyses measure how much of the accuracy depends on answers that may be recalled after diagnosis.
+Five classifiers (Decision Tree, Random Forest, XGBoost, LightGBM and an artificial neural network) are trained on interview answers from 1,018 patients tested for dengue at Dhaka Medical College Hospital: 630 dengue-positive ward inpatients and 388 dengue-negative outpatients. All of them were interviewed after their test result was known, so the scores describe how well reported symptoms separate known outcomes, not accuracy before testing. The evaluation is leakage-aware, with grouped splits and nested cross-validation. Sensitivity analyses measure how much of the accuracy depends on answers that may be recalled after diagnosis.
 
-**Authors:** Abir Hasan<sup>†</sup> ([ORCID](https://orcid.org/0009-0006-0182-402X)), Md. Niazul Islam Naim<sup>†</sup> ([ORCID](https://orcid.org/0009-0007-5771-2964))
+**Authors:** Abir Hasan<sup>†</sup> ([ORCID](https://orcid.org/0009-0006-0182-402X)), Md. Niazul Islam Naim<sup>†</sup> ([ORCID](https://orcid.org/0009-0007-5771-2964)), Md. Moinul Islam, Aminul Haque
 Department of Computer Science and Engineering, Daffodil International University, Dhaka, Bangladesh
 <sup>†</sup> These authors contributed equally to this work.
 
@@ -29,13 +29,13 @@ Values are percentages for the dengue-positive class. The ANN was chosen as the 
 | Predictor set | Predictors | Accuracy (%) | F1 (%) | AUC |
 |---|---:|---:|---:|---:|
 | All predictors | 22 | 97.8 | 98.2 | 0.994 |
-| S1: without outcome-aware items | 18 | 94.6 | 95.6 | 0.978 |
+| S1: without fatigue, appetite loss, fever days, temperature | 18 | 94.6 | 95.6 | 0.978 |
 | S2: S1 without the pain ratings | 14 | 78.9 | 82.9 | 0.858 |
-| S3: context only (negative control) | 7 | 60.0 | 71.1 | 0.565 |
+| S3: demographics, residence, exposure (negative control) | 7 | 60.0 | 71.1 | 0.565 |
 
 Results for every model and set are in [`results/additional/nested_summary.csv`](results/additional/nested_summary.csv).
 
-> **Platform note.** The held-out results above come from the original run on Windows. Re-running on Linux with the same pinned versions gives identical predicted labels for every model except XGBoost, where two borderline responses (probabilities 0.47–0.56) flip and accuracy becomes 97.98%. All other reported metrics are unchanged.
+> **Platform note.** The held-out results above come from the original run on Windows. Re-running on Linux with the same pinned versions gives identical predicted labels for every model except XGBoost, where two borderline responses (probabilities 0.47–0.56) flip and accuracy becomes 97.98%. In nested cross-validation, results move slightly between computers for XGBoost (mean accuracy 97.08% stored, 97.44% in a rerun) and the ANN (97.83% and 97.79%); the other three models are identical. In the reduced predictor sets the same two models moved by at most 0.7 percentage points.
 
 ---
 
@@ -57,7 +57,7 @@ In the released file, 14 blank or invalid temperatures were filled with a median
 .
 ├── run.py                  # trains and evaluates the five models (fixed 820/198 split)
 ├── verify.py               # reloads saved models, checks predictions, recomputes metrics
-├── analysis_plan.json      # predictors, grids, seed and checks, fixed before fitting
+├── analysis_plan.json      # predictors, grids, seed and checks for the main models
 ├── requirements.txt
 ├── data/
 │   ├── Dengue_Cleaned_Research_Data_v1.csv
@@ -67,8 +67,9 @@ In the released file, 14 blank or invalid temperatures were filled with a median
 ├── analysis/
 │   ├── nested.py           # nested repeated grouped CV for one predictor set
 │   ├── evaluate.py         # per-fold metrics, AUC, Brier score, net benefit
-│   ├── table1.py           # participant characteristics by outcome
+│   ├── table1.py           # participant characteristics by outcome (Table 3)
 │   ├── shap_ann.py         # Kernel SHAP for the ANN on the held-out set
+│   ├── extra.py            # intervals, McNemar, thresholds, correlations, calibration, permutation importance
 │   └── make_figures.py     # figures 1–7 (PDF and PNG)
 ├── results/
 │   ├── metrics.csv, holdout_predictions.csv, selected_parameters.json, ...
@@ -99,8 +100,8 @@ In the released file, 14 blank or invalid temperatures were filled with a median
 Python 3.12 is recommended; the original run used Python 3.12.14.
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/Niazul11/dengue-symptom-ml.git
+cd dengue-symptom-ml
 python -m venv .venv
 # Windows:        .venv\Scripts\activate
 # macOS / Linux:  source .venv/bin/activate
@@ -121,9 +122,10 @@ python analysis/nested.py no_outcome_aware_no_pain    # S2
 python analysis/nested.py context_only                # S3
 python analysis/evaluate.py
 
-# 3. Table 1, SHAP (needs models/ann.joblib from step 1) and figures
+# 3. Participant table, SHAP and extra numbers (need models/ from step 1) and figures
 python analysis/table1.py
 python analysis/shap_ann.py
+python analysis/extra.py
 python analysis/make_figures.py
 ```
 
@@ -135,7 +137,7 @@ Kernel SHAP uses random sampling, so a rerun gives slightly different SHAP value
 
 ## Limitations
 
-These are internal-validation results from a single hospital setting. The held-out set was used during earlier development of the project, so it is not a fully untouched test set. Several predictors (fever duration, maximum temperature, pain ratings) describe the whole illness and may be recalled after diagnosis; the S1–S3 analyses estimate how much this matters. Test assays and testing days were not recorded. External and prospective validation is needed before any clinical use.
+These are internal-validation results from a single hospital setting. The held-out set was used during earlier development of the project, so it is not a fully untouched test set. Several predictors (fever duration, maximum temperature, pain ratings) describe the whole illness and were recalled after diagnosis; the S1–S3 analyses, which are exploratory and not part of `analysis_plan.json`, show how strongly the scores depend on them. Positive and negative participants came from different care settings. The ANN probabilities are overconfident (`results/additional/extra_calibration.csv`). Test assays and testing days were not recorded. External and prospective validation is needed before any clinical use.
 
 ---
 
@@ -145,10 +147,10 @@ If you use this code, please cite the dataset (above) and the article:
 
 ```bibtex
 @article{hasan2026dengue,
-  author  = {Hasan, Abir and Naim, Md. Niazul Islam},
-  title   = {Symptom-Based Machine Learning for Early Dengue Detection: An Open Hospital Survey Dataset from {Bangladesh} and a Bias-Aware Evaluation},
+  author  = {Hasan, Abir and Naim, Md. Niazul Islam and Islam, Md. Moinul and Haque, Aminul},
+  title   = {Symptom-based early detection of dengue infection using machine learning in {Bangladesh}},
   year    = {2026},
-  note    = {Under review}
+  note    = {Submitted}
 }
 
 @misc{naim2026dataset,

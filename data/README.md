@@ -10,7 +10,7 @@ The full release also contains the raw extract and the data dictionary. Download
 |---|---|---|
 | `Dengue_Cleaned_Research_Data_v1.csv` | 1,018 responses × 23 columns (22 predictors and the outcome) | `f9c180cf…7a862659` |
 | `Cleaning_Log.csv` | every transformation applied during cleaning, with affected response positions | `f079b706…4982b822` |
-| `fixed_split.csv` | train / held-out allocation used in this repository, with group hashes (created for this analysis, not part of the Mendeley release) | `95745e83…ded9c76b` |
+| `fixed_split.csv` | train / held-out allocation used in this repository, with group hashes (created for this analysis, not part of the Mendeley release) | `3ec60d01…b6404b8` |
 
 `run.py` checks the first two checksums before fitting and stops if either file has changed.
 
@@ -23,7 +23,7 @@ The full release also contains the raw extract and the data dictionary. Download
 | `district` | category | 18 districts of residence |
 | `area_type` | category | urban, semi_urban, rural |
 | `ever_dengue` | category | yes, no (previous dengue) |
-| `household_dengue_exposure_14d` | category | yes, no, unknown (household case in the past 14 days) |
+| `household_dengue_exposure_14d` | category | yes, no, unknown (dengue case in the household or surroundings in the past 14 days) |
 | `stagnant_water` | category | yes, no, unknown (stagnant water near home) |
 | `fever_days` | integer | days of fever (0–16) |
 | `max_temperature_f` | integer | highest temperature, °F (99–107) |

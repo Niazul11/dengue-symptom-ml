@@ -32,7 +32,7 @@ num('age', 'Age, years')
 cat('gender', 'Male', 'male')
 cat('area_type', 'Urban residence', 'urban')
 cat('district', 'Dhaka district', 'Dhaka')
-for c, l in [('ever_dengue', 'Previous dengue'), ('household_dengue_exposure_14d', 'Household case, past 14 days'),
+for c, l in [('ever_dengue', 'Previous dengue'), ('household_dengue_exposure_14d', 'Household or nearby case, past 14 days'),
              ('stagnant_water', 'Stagnant water near home')]:
     cat(c, l, 'yes')
 num('fever_days', 'Fever duration, days')

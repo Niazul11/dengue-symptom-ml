@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
-title: "Symptom-Based Machine Learning for Early Dengue Detection"
+title: "Symptom-based early detection of dengue infection using machine learning in Bangladesh: analysis code"
 type: software
 license: MIT
 authors:
