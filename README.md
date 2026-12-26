@@ -22,7 +22,7 @@ Department of Computer Science and Engineering, Daffodil International Universit
 | LightGBM | 98.99 | 99.15 | 99.15 | 99.15 |
 | **ANN** (primary) | **98.99** | **99.15** | **99.15** | **99.15** |
 
-Values are percentages for the dengue-positive class. The ANN was chosen as the primary model by training-set cross-validation before any held-out predictions were made.
+Values are percentages for the dengue-positive class. In this final run, the ANN was chosen as the primary model by training-set cross-validation before the held-out responses were scored; the held-out set had been seen during earlier development (see Limitations).
 
 ### Nested cross-validation (5 outer folds × 3 repeats, all 1,018 responses): ANN
 

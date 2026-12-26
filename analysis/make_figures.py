@@ -94,7 +94,7 @@ def fig1():
     box(ax, cx - 1.6, 0.68, 3.2, 0.38, "1,018 responses, open on Mendeley Data")
     arrow(ax, [(cx, 1.28), (cx, 0.68 + 0.38)])
     box(ax, lx, 0.0, bw, bh, "Training set: 820", "512 positive; tuned on 5 grouped folds")
-    box(ax, rx, 0.0, bw, bh, "Held-out set: 198", "118 positive; scored once")
+    box(ax, rx, 0.0, bw, bh, "Held-out set: 198", "118 positive; scored after tuning")
     for x in (lx, rx):
         arrow(ax, [(cx, 0.68), (cx, 0.56), (x + bw / 2, 0.56), (x + bw / 2, bh)])
     save(fig, "fig1_design.pdf")
@@ -107,7 +107,7 @@ def fig2():
     rows = [
         (1.05, "Development", "820 responses", [
             ("In-fold pipeline", "impute, encode, scale"), ("Grid search", "5 grouped folds, F1"),
-            ("ANN fixed", "before held-out test"), ("Held-out test", "198 responses, once")]),
+            ("ANN fixed", "before held-out test"), ("Held-out test", "198 responses")]),
         (0.0, "Robustness", "1,018 responses", [
             ("Nested CV", "5 folds × 3 repeats"), ("Predictor subsets", "S1, S2, S3 (control)"),
             ("SHAP", "ANN, 198 held-out"), ("Decision curves", "net benefit")]),
