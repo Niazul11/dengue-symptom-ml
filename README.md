@@ -1,5 +1,7 @@
 # Symptom-based early detection of dengue infection using machine learning in Bangladesh
 
+[![CI](https://github.com/Niazul11/dengue-symptom-ml/actions/workflows/ci.yml/badge.svg)](https://github.com/Niazul11/dengue-symptom-ml/actions/workflows/ci.yml)
+
 Code, results and figures for the manuscript **"Symptom-based early detection of dengue infection using machine learning in Bangladesh"** (submitted).
 
 Five classifiers (Decision Tree, Random Forest, XGBoost, LightGBM and an artificial neural network) are trained on interview answers from 1,018 patients tested for dengue at Dhaka Medical College Hospital: 630 dengue-positive ward inpatients and 388 dengue-negative outpatients. All of them were interviewed after their test result was known, so the scores describe how well reported symptoms separate known outcomes, not accuracy before testing. The evaluation is leakage-aware, with grouped splits and nested cross-validation. Sensitivity analyses measure how much of the accuracy depends on answers that may be recalled after diagnosis.
