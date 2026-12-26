@@ -1,7 +1,8 @@
 """Train and evaluate the five classifiers on all 22 predictors.
 
 Hyperparameters are chosen by five-fold grouped cross-validation on the 820 training
-responses; each selected model is refitted and scored once on the 198 held-out responses.
+responses; each selected model is refitted and then scored on the 198 held-out responses,
+which had been seen during earlier development of the project.
 """
 import os
 for name in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS']:
