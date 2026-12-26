@@ -1,4 +1,4 @@
-"""Table 1: participant characteristics by recorded outcome (released data; 14 imputed temperatures treated as missing)."""
+"""Table 3 of the manuscript: participant characteristics by recorded outcome (released data; 14 imputed temperatures treated as missing)."""
 import sys
 from pathlib import Path
 import numpy as np, pandas as pd

@@ -74,7 +74,7 @@ In the released file, 14 blank or invalid temperatures were filled with a median
 ├── results/
 │   ├── metrics.csv, holdout_predictions.csv, selected_parameters.json, ...
 │   ├── tuning/             # every candidate's cross-validation score
-│   └── additional/         # nested CV, sensitivity sets, SHAP, decision curves, Table 1
+│   └── additional/         # nested CV, sensitivity sets, SHAP, decision curves, participant table (Table 3)
 └── figures/
 ```
 
